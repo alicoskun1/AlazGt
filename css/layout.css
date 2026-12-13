@@ -1,0 +1,179 @@
+/* ==========================================================================
+   ALAZ GT — Yerleşim Mimarisi (HorizonX + 21st.dev Grid Sistemi)
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+.section {
+  padding-block: var(--section-py);
+  position: relative;
+}
+
+.section--surface {
+  background: transparent;
+  border-block: none;
+}
+
+[data-theme="light"] .section--surface {
+  background: transparent;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.25rem);
+}
+
+.section-head--center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: fit-content;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  padding: 0.15rem 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, var(--accent-copper), var(--accent-hover));
+  border-radius: 2px;
+}
+
+.eyebrow::after {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, var(--border-strong), transparent);
+}
+
+.eyebrow__dot {
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  background: var(--accent-copper);
+  box-shadow: 0 0 8px rgba(224, 122, 66, 0.75);
+}
+
+/* Konfigüratör Split */
+.config-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  align-items: start;
+}
+
+/* HorizonX 3-Adımlı İnteraktif Süreç */
+.process-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: stretch;
+}
+
+/* 21st.dev 5'li Asimetrik Bento Grid */
+.bento-5 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.bento-span-3 { grid-column: span 3; }
+.bento-span-2 { grid-column: span 2; }
+.bento-span-4 { grid-column: span 4; }
+.bento-span-6 { grid-column: span 6; }
+
+/* Fiyatlandırma / Donanım Paketleri 3 Sütun */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+/* SSS & Test Sürüşü Split */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .config-grid,
+  .process-grid,
+  .pricing-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-span-3,
+  .bento-span-2,
+  .bento-span-4 {
+    grid-column: span 3;
+  }
+
+  .bento-5 > :last-child {
+    grid-column: span 6;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .bento-5 {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-span-3,
+  .bento-span-2,
+  .bento-span-4,
+  .bento-span-6 {
+    grid-column: span 1;
+  }
+
+  .bento-5 > :last-child {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

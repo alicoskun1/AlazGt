@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALAZ GT — Yeni Nesil Elektrikli Grand Tourer Mühendisliği</title>
+  <meta name="description" content="800V mimarisi, 780 HP çift motor performansı, 3D perspektif galerisi ve fotogerçekçi canlı araç konfigüratörüyle ALAZ GT.">
+  <link rel="icon" type="image/svg+xml" href="assets/alaz/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/tunnel.js"></script>
+  <script defer src="js/motion.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="site-aurora-bg" aria-hidden="true"></div>
+  <a href="#ana-icerik" class="skip-link">Ana içeriğe atla</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- HorizonX Tarzı Kayan Hap Navigasyon -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-pill">
+      <a href="#hero" class="brand" aria-label="ALAZ GT Ana Sayfa">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="navLogoGrad" x1="14" y1="12" x2="50" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="currentColor"/>
+                <stop offset="60%" stop-color="#E07A42"/>
+                <stop offset="100%" stop-color="#3B82F6"/>
+              </linearGradient>
+            </defs>
+            <path d="M32 10L12 49H21.5L32 28.5L42.5 49H52L32 10Z" fill="url(#navLogoGrad)"/>
+            <path d="M25.5 41.5L32 36.5L38.5 41.5L32 51L25.5 41.5Z" fill="#E07A42"/>
+          </svg>
+        </span>
+        <span class="brand__name">ALAZ GT</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Ana navigasyon">
+        <a href="#galeri" class="main-nav__link">3D Galeri</a>
+        <a href="#konfigurator" class="main-nav__link">Konfigüratör</a>
+        <a href="#manifesto" class="main-nav__link">Manifesto</a>
+        <a href="#muhendislik" class="main-nav__link">Mühendislik</a>
+        <a href="#paketler" class="main-nav__link">Paketler</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="sound-btn" id="audioToggle" aria-pressed="false" aria-label="Arka plan müziğini aç">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path class="sound-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path class="sound-wave" d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <span class="sound-eq" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="sound-label">Ses</span>
+        </button>
+
+        <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Açık veya koyu galeri temasına geç">
+          <svg class="theme-icon theme-icon--sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="theme-icon theme-icon--moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <a href="#konfigurator" class="btn btn--primary btn--sm header-cta" data-magnetic>Aracını Tasarla</a>
+
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Menüyü aç">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobil navigasyon" aria-hidden="true">
+    <a href="#hero" class="mobile-drawer__link">Sinematik Açılış</a>
+    <a href="#galeri" class="mobile-drawer__link">3D Perspektif Galerisi</a>
+    <a href="#konfigurator" class="mobile-drawer__link">Canlı Araç Konfigüratörü</a>
+    <a href="#manifesto" class="mobile-drawer__link">Tasarım Manifestosu</a>
+    <a href="#muhendislik" class="mobile-drawer__link">Mühendislik Mimarisi</a>
+    <a href="#paketler" class="mobile-drawer__link">Donanım Paketleri</a>
+    <a href="#randevu" class="mobile-drawer__link">Test Sürüşü Randevusu</a>
+  </nav>
+
+  <main id="ana-icerik">
+    <!-- 1. TAM EKRAN SİNEMATİK ALAZ GT FLOW VİDEO HERO -->
+    <section class="hero-cinema" id="hero" aria-label="ALAZ GT Sinematik Lansman">
+      <div class="hero-cinema__mask">
+        <video
+          class="hero-cinema__video"
+          id="heroVideo"
+          data-src="assets/alaz/alaz-hero.mp4"
+          poster="assets/alaz/alaz-hero-poster.webp"
+          muted
+          loop
+          playsinline
+          preload="none"
+        ></video>
+      </div>
+      <div class="hero-cinema__scrim" aria-hidden="true"></div>
+
+      <div class="container hero-cinema__content">
+        <span class="eyebrow">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          ALAZ GT · Aktif Aero &amp; 800V Grand Tourer
+        </span>
+
+        <h1 data-blur-words>Sessiz güç, saf mühendislik ve kusursuz ufuk çizgisi.</h1>
+
+        <p class="hero-cinema__lead" data-reveal style="--reveal-delay:180ms;">
+          2.6 saniyelik 0–100 km/s ivmelenme, aktif karbon arka kanat ve 0.19 Cd aerodinamik gövde. Kendi ALAZ GT aracını stüdyoda canlı tasarla.
+        </p>
+
+        <div class="hero-cinema__bar" data-reveal style="--reveal-delay:280ms;">
+          <div class="hero-cinema__actions">
+            <a href="#konfigurator" class="btn btn--primary" data-cursor-label="Tasarla" data-magnetic>Aracını Konfigüre Et →</a>
+            <a href="#galeri" class="btn btn--outline btn--hero-ghost">3D Galeriyi Keşfet</a>
+            <button type="button" class="btn btn--outline btn--sm btn--hero-ghost" id="heroVideoToggle" aria-pressed="false">Videoyu Duraklat</button>
+          </div>
+          <ul class="hero-cinema__meta" aria-label="Temel performans verileri">
+            <li class="hero-metric">
+              <span class="hero-metric__label">0–100 km/s</span>
+              <strong class="hero-metric__value">2.6 <small>sn</small></strong>
+            </li>
+            <li class="hero-metric">
+              <span class="hero-metric__label">Çift Motor</span>
+              <strong class="hero-metric__value">780 <small>HP</small></strong>
+            </li>
+            <li class="hero-metric">
+              <span class="hero-metric__label">Menzil (WLTP)</span>
+              <strong class="hero-metric__value">620 <small>km</small></strong>
+            </li>
+            <li class="hero-metric">
+              <span class="hero-metric__label">Aero Sürtünme</span>
+              <strong class="hero-metric__value">0.19 <small>Cd</small></strong>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HORIZONX GALLERY-RING 4 MODLU 3D YÖRÜNGE GALERİSİ (Flat · Tilt · Ring · Galeri) -->
+    <section class="section" id="galeri" aria-labelledby="galleryTitle">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow">7 Stüdyo Açısı · 4 Modlu 3D Yörünge</span>
+            <h2 id="galleryTitle" style="margin-top:0.75rem;">Her Açıdan ALAZ GT</h2>
+          </div>
+          <p style="max-width:460px;">Sağ üstten <strong>Flat, Tilt, Ring</strong> veya <strong>Galeri</strong> düzenini seç; sahneyi sürükle veya sağ alttaki Kontrollerden kart boyutunu ve yörüngeyi canlı ayarla.</p>
+        </div>
+
+        <div class="ring-shell beam-frame" data-reveal data-cursor-label="Sürükle">
+          <div class="ring-stage is-grab" id="ringStage" tabindex="0" role="group" aria-label="ALAZ GT etkileşimli 3D yörünge galerisi">
+            <div class="ring-layout-switch" role="tablist" aria-label="Galeri düzeni">
+              <button type="button" role="tab" data-ring-layout="flat" aria-selected="false">Flat</button>
+              <button type="button" role="tab" data-ring-layout="tilt" aria-selected="true" class="is-active">Tilt</button>
+              <button type="button" role="tab" data-ring-layout="ring" aria-selected="false">3D Ring</button>
+              <button type="button" role="tab" data-ring-layout="gallery" aria-selected="false">Galeri</button>
+            </div>
+
+            <div class="ring-wrap" id="ringWrap"></div>
+            <div class="ring-gallery-grid" id="ringGalleryGrid" hidden></div>
+
+            <span class="ring-scroll-hint" id="ringHint">Sürükle, Kaydır veya Yön Tuşlarıyla Döndür</span>
+
+            <div class="ring-controls" id="ringControls">
+              <button type="button" class="ring-controls__head" id="ringControlsToggle" aria-expanded="false" aria-controls="ringControlsBody">
+                <span>Kontroller</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+              <div class="ring-controls__body" id="ringControlsBody" hidden>
+                <label>
+                  <span>Kart Boyutu</span><span class="mono" id="ringSizeVal">1.00×</span>
+                  <input type="range" id="ringSizeSlider" min="0.6" max="1.4" step="0.01" value="1">
+                </label>
+                <label>
+                  <span>Yarıçap</span><span class="mono" id="ringRadiusVal">1.00×</span>
+                  <input type="range" id="ringRadiusSlider" min="0.6" max="1.6" step="0.01" value="1">
+                </label>
+                <label>
+                  <span>Dönüş Açısı</span><span class="mono" id="ringRotVal">0°</span>
+                  <input type="range" id="ringRotSlider" min="0" max="360" step="1" value="0">
+                </label>
+                <button type="button" class="btn btn--outline btn--sm" id="ringResetBtn" style="width:100%;">Sıfırla</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. İMZA MODÜL: FOTOGERÇEKÇİ ALAZ GT STÜDYO KONFİGÜRATÖRÜ + HOTSPOTS & GARAJ -->
+    <section class="section section--surface" id="konfigurator" aria-labelledby="configTitle">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow">İmza Etkileşimli Modül</span>
+            <h2 id="configTitle" style="margin-top:0.75rem;">ALAZ GT Stüdyo Konfigüratörü</h2>
+          </div>
+          <p style="max-width:460px;">4 gerçek metalik gövde rengi arasında geçiş yap, fotoğraf üzerindeki mühendislik noktalarına tıkla, sürüş modunu seç ve aracını garajına kaydet.</p>
+        </div>
+
+        <div class="config-grid">
+          <!-- Sol: Fotogerçekçi Stüdyo Sahnesi + Etkileşimli Mühendislik Hotspots -->
+          <div class="panel" data-reveal>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.65rem; margin-bottom:0.85rem;">
+              <div class="car-view-tabs" style="margin-bottom:0;" role="group" aria-label="Stüdyo kamera açısı">
+                <button type="button" class="chip-btn" data-car-view="front" aria-pressed="true">Stüdyo Ön 3/4</button>
+                <button type="button" class="chip-btn" data-car-view="rear" aria-pressed="false">Arka 3/4</button>
+                <button type="button" class="chip-btn" data-car-view="aero" aria-pressed="false">Rüzgâr Tüneli</button>
+                <button type="button" class="chip-btn" data-car-view="cockpit" aria-pressed="false">OLED Kokpit</button>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
+                <button type="button" class="chip-btn" id="doorToggleBtn" aria-pressed="false">Kapıyı Aç</button>
+                <button type="button" class="chip-btn" id="toggleNightBtn" aria-pressed="false">Gece Stüdyosu</button>
+              </div>
+            </div>
+
+            <div class="car-stage" style="padding:0.85rem;">
+              <div class="car-stage__badge">
+                <span id="carPaintLabel">VOLKAN BAKIR · SPOR · 733 HP</span>
+                <span class="mono" style="font-size:0.7rem; color:#B4B4BE;">Kapıya veya noktalara tıkla</span>
+              </div>
+
+              <div class="studio-stage-wrap">
+                <div class="studio-viewport" id="studioViewport" data-cursor-label="İncele">
+                  <img class="studio-photo" id="studioPhoto" src="assets/alaz/alaz_copper.webp" width="1344" height="756" loading="lazy" decoding="async" alt="ALAZ GT Volkan Bakır stüdyo ön 3/4 görünümü">
+                  <video class="studio-cockpit-video" id="cockpitVideo" src="assets/alaz/alaz-cockpit.mp4" poster="assets/alaz/alaz_cockpit.webp" muted loop playsinline preload="metadata" hidden></video>
+                  <div class="studio-night-glow" aria-hidden="true"></div>
+                  <div class="studio-mode-aura" aria-hidden="true"></div>
+                  <div class="cockpit-seat-vignette" aria-hidden="true"></div>
+                  <div class="cockpit-windshield-hud" id="cockpitWindshieldHud" aria-hidden="true">
+                    <span>SÜRÜCÜ KOLTUĞU · 180° KABİN</span>
+                    <span id="cockpitZoneLabel">MERKEZ · DİREKSİYON &amp; OLED</span>
+                  </div>
+
+                  <!-- 3D Kapı Açılma & İç Mekân Geçiş Portalı -->
+                  <div class="door-portal" id="doorPortal" aria-hidden="true">
+                    <div class="door-portal__frame">
+                      <div class="door-portal__cabin" id="doorPortalCabin" role="button" tabindex="-1" aria-label="İç mekânı gör ve kokpite gir">
+                        <img src="assets/alaz/alaz_cockpit.webp" width="1344" height="756" loading="lazy" decoding="async" alt="ALAZ GT açık kapı iç mekân önizlemesi">
+                        <div class="door-portal__cabin-glow" aria-hidden="true"></div>
+                        <span class="door-portal__tag">İÇ MEKÂN AÇILDI</span>
+                      </div>
+                      <div class="door-portal__leaf" aria-hidden="true">
+                        <span class="door-portal__glass"></span>
+                        <span class="door-portal__trim"></span>
+                      </div>
+                    </div>
+                    <button type="button" class="btn btn--primary btn--sm door-portal__enter" id="enterCockpitBtn" tabindex="-1">Kokpite Gir →</button>
+                  </div>
+
+                  <!-- Tıklanabilir Dış Mühendislik Noktaları + Kapı Pini (Ön 3/4 Açısında Aktif) -->
+                  <div class="hotspot-layer hotspot-layer--exterior" id="hotspotLayer">
+                    <button type="button" class="hotspot-pin" style="--hx:27%; --hy:57%;" data-hotspot="led" aria-pressed="true" aria-label="Matris LED Far detayı">+</button>
+                    <button type="button" class="hotspot-pin" style="--hx:45%; --hy:42%;" data-hotspot="hood" aria-pressed="false" aria-label="Karbon Monokok ve 800V şasi detayı">+</button>
+                    <button type="button" class="hotspot-pin hotspot-pin--door" style="--hx:56%; --hy:49%;" id="doorHotspotPin" aria-pressed="false" aria-label="Kapıyı aç ve iç mekâna gir" title="Kapıyı Aç">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+                        <path d="M13 12h8"/>
+                        <path d="m18 9 3 3-3 3"/>
+                      </svg>
+                    </button>
+                    <button type="button" class="hotspot-pin" style="--hx:66%; --hy:67%;" data-hotspot="wheel" aria-pressed="false" aria-label="Türbin Aero Jant detayı">+</button>
+                  </div>
+
+                  <!-- Tıklanabilir Kokpit Eklentileri (Kokpit İçindeyken Aktif) -->
+                  <div class="hotspot-layer hotspot-layer--cockpit" id="cockpitHotspotLayer" hidden>
+                    <button type="button" class="hotspot-pin" style="--hx:39%; --hy:62%;" data-cockpit-hotspot="yoke" aria-pressed="false" aria-label="Titanyum Yoke Direksiyon detayı">+</button>
+                    <button type="button" class="hotspot-pin" style="--hx:33%; --hy:27%;" data-cockpit-hotspot="oled" aria-pressed="false" aria-label="34 inç Kavisli OLED Ekran detayı">+</button>
+                    <button type="button" class="hotspot-pin" style="--hx:64%; --hy:43%;" data-cockpit-hotspot="ambient" aria-pressed="false" aria-label="256 Renkli Ambiyans Işık Barı detayı">+</button>
+                    <button type="button" class="hotspot-pin" style="--hx:54%; --hy:78%;" data-cockpit-hotspot="console" aria-pressed="false" aria-label="Dövme Karbon Konsol ve Ses Stüdyosu detayı">+</button>
+                  </div>
+
+                  <!-- 180° Kokpit Kamera Kontrolü & Çıkış -->
+                  <div class="cockpit-cam-hud" id="cockpitCamHud" hidden>
+                    <div class="cockpit-cam-hud__row">
+                      <button type="button" class="cockpit-cam-btn cockpit-cam-btn--pov" id="cockpitPovBtn" aria-pressed="true" title="Sürücü koltuğu ile stüdyo bakışı arasında geç">Sürücü Koltuğu</button>
+                      <button type="button" class="cockpit-cam-btn" id="cockpitAutoBtn" aria-pressed="false" title="8 saniyelik kokpit geçiş videosunu oynat">Tur ▶</button>
+                      <button type="button" class="cockpit-cam-btn" data-cam-preset="-90" title="Sola tam bakış (-90°)">← Sola Bak</button>
+                      <button type="button" class="cockpit-cam-btn" data-cam-preset="0" title="Direksiyon ve ön cama bak (0°)">Ön 0°</button>
+                      <button type="button" class="cockpit-cam-btn" data-cam-preset="90" title="Sağ koltuk ve kapıya tam bakış (+90°)">Sağa Bak →</button>
+                      <input type="range" class="cockpit-cam-range" id="cockpitYawRange" min="-90" max="90" value="0" step="1" aria-label="180 derece sürücü bakış açısı">
+                      <span class="cockpit-cam-readout tabular" id="cockpitYawValue">0°</span>
+                    </div>
+                  </div>
+                  <button type="button" class="cockpit-exit-btn" id="exitCockpitBtn" hidden>← Dışarı Çık</button>
+                </div>
+
+                <!-- Seçili Nokta Bilgi Kartı (Masaüstünde fotoğraf üzerinde, mobilde hemen altında) -->
+                <div class="hotspot-card is-open" id="hotspotCard" aria-live="polite" aria-hidden="false">
+                  <div class="hotspot-card__body">
+                    <div class="hotspot-card__k" id="hotspotK">AYDINLATMA · 01</div>
+                    <div class="hotspot-card__t" id="hotspotTitle">1.2M Piksel Matris LED Far Barı</div>
+                    <div class="hotspot-card__d" id="hotspotDesc">Karşıdan gelen araçları otomatik maskeleyen 600 metre menzilli tek parça bıçak lazer optik.</div>
+                  </div>
+                  <button type="button" class="icon-btn" id="closeHotspotBtn" aria-label="Bilgi kartını kapat">×</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="spec-strip" id="specStrip" aria-live="polite">
+              <div class="spec-tile"><div class="spec-tile__k">Canlı Güç</div><div class="spec-tile__v tabular" id="specHp">733 HP</div></div>
+              <div class="spec-tile"><div class="spec-tile__k">0–100 km/s</div><div class="spec-tile__v tabular" id="specZero">2,7 sn</div></div>
+              <div class="spec-tile"><div class="spec-tile__k">Menzil</div><div class="spec-tile__v tabular" id="specRange">605 km</div></div>
+              <div class="spec-tile"><div class="spec-tile__k">Tahmini</div><div class="spec-tile__v tabular" id="specPrice">5,19M ₺</div></div>
+            </div>
+          </div>
+
+          <!-- Sağ: Kontroller -->
+          <div class="panel" data-reveal style="--reveal-delay:100ms;">
+            <div class="control-block">
+              <div class="control-title"><span>Dış Gövde Boyası (Gerçek Stüdyo Render)</span></div>
+              <div class="paint-row" id="paintChoices" role="radiogroup" aria-label="Gövde rengi"></div>
+            </div>
+
+            <div class="control-block">
+              <div class="control-title"><span>Sürüş Modu (Canlı Telemetri)</span></div>
+              <div class="chip-row" role="group" aria-label="Sürüş modu">
+                <button type="button" class="chip-btn" data-drive-mode="comfort" aria-pressed="false">Konfor (+35 km)</button>
+                <button type="button" class="chip-btn" data-drive-mode="sport" aria-pressed="true">Spor</button>
+                <button type="button" class="chip-btn" data-drive-mode="track" aria-pressed="false">Pist (780 HP)</button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="control-title"><span>Motor &amp; Batarya Paketi</span></div>
+              <div class="chip-row" role="group" aria-label="Motor paketi">
+                <button type="button" class="chip-btn" data-drivetrain="touring" aria-pressed="false">GT Touring (540 HP)</button>
+                <button type="button" class="chip-btn" data-drivetrain="performance" aria-pressed="true">GT Apex (780 HP)</button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="control-title"><span>Jant &amp; Fren Donanımı</span></div>
+              <div class="chip-row" role="group" aria-label="Jant seçimi">
+                <button type="button" class="chip-btn" data-wheel="turbine" aria-pressed="true">20" Türbin Aero</button>
+                <button type="button" class="chip-btn" data-wheel="carbon" aria-pressed="false">21" Dövme Karbon</button>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn--primary" id="saveCarBtn" style="width:100%;">Yapılandırmamı Garaja Kaydet</button>
+
+            <div style="margin-top:1.35rem; padding-top:1.15rem; border-top:1px dashed var(--border-subtle);">
+              <strong style="font-size:0.88rem;">Garajımdaki Araçlar</strong>
+              <div class="garage-list" id="garageList" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. AURORA IŞIK KATMANLI PARALAKS MANİFESTO BÖLÜMÜ (100% ALAZ GT) -->
+    <section class="manifesto-band" id="manifesto" aria-labelledby="maniTitle">
+      <div class="container">
+        <div class="manifesto-inner" data-reveal>
+          <span class="eyebrow">Tasarım Manifestosu</span>
+          <h2 id="maniTitle">Fazlalığı Çıkar.<br>Hızı Serbest Bırak.</h2>
+          <p>
+            Her yüzey bir hava kanalına hizmet eder; dekoratif tek bir çizgi yoktur. Saten bakır gövde ve karbon monokok, sürücüyü yolla filtresiz buluşturur.
+          </p>
+        </div>
+
+        <div class="manifesto-floats">
+          <figure class="mani-figure mani-figure--wide" data-curtain style="--curtain-delay:0ms;" data-parallax-speed="-34" data-cursor-label="Aero">
+            <img src="assets/alaz/alaz_aero.webp" width="1344" height="756" alt="Rüzgâr tünelinde ALAZ GT hava akış çizgileri" loading="lazy" decoding="async">
+          </figure>
+          <figure class="mani-figure mani-figure--mid" data-curtain style="--curtain-delay:110ms;" data-parallax-speed="-58" data-cursor-label="Arka 3/4">
+            <img src="assets/alaz/alaz_rear.webp" width="1344" height="756" alt="ALAZ GT arka difüzör ve kırmızı lazer ışık barı" loading="lazy" decoding="async">
+          </figure>
+          <figure class="mani-figure mani-figure--tall" data-curtain style="--curtain-delay:220ms;" data-parallax-speed="-22" data-cursor-label="Kokpit">
+            <img src="assets/alaz/alaz_cockpit.webp" width="1344" height="756" alt="ALAZ GT kavisli OLED ekranlı Alcantara kokpit" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HORIZONX 3 ADIMLI İNTERAKTİF SÜREÇ + ⌘K KOMUT PALETİ -->
+    <section class="section" id="surec" aria-labelledby="procTitle">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow">Siparişten Piste</span>
+            <h2 id="procTitle" style="margin-top:0.75rem;">Dakikalar İçinde Tasarla ve Sür</h2>
+          </div>
+        </div>
+
+        <div class="process-grid">
+          <div class="cmd-stage beam-frame" style="--beam-delay:-0.8s;" data-reveal>
+            <div class="cmd-bar">
+              <span style="color:var(--accent-text);">⌕</span>
+              <span id="cmdQueryText">800V Karbon</span>
+              <span class="kbd">⌘K</span>
+            </div>
+            <div class="cmd-results" id="cmdResults" aria-live="polite"></div>
+            <div class="cmd-preview-box" id="cmdPreviewBox">
+              <img class="cmd-preview-img" id="cmdPreviewImg" src="assets/alaz/alaz_cockpit.webp" width="1344" height="756" loading="lazy" decoding="async" alt="ALAZ GT titanyum direksiyon ve 120 Hz kavisli OLED kokpit">
+              <span class="cmd-preview-caption" id="cmdPreviewCaption">TİTANYUM DİREKSİYON · 120 HZ KAVİSLİ OLED</span>
+            </div>
+          </div>
+
+          <div class="step-list" id="processList" data-reveal style="--reveal-delay:100ms;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 21ST.DEV SPOTLIGHT + BORDER-BEAM 5'Lİ BENTO GRİD (100% ALAZ GT) -->
+    <section class="section section--surface" id="muhendislik" aria-labelledby="engTitle">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <span class="eyebrow">Aerodinamik &amp; Şasi Mimarisi</span>
+          <h2 id="engTitle">Her Milimetresi Rüzgâr İçin Şekillendi</h2>
+          <p>Kartların üzerinde gezinerek ALAZ GT’nin rüzgâr tüneli, 800V batarya, lazer optik ve kokpit mühendisliğini yakından keşfet.</p>
+        </div>
+
+        <div class="bento-5">
+          <article class="bento-card bento-card--beam bento-span-3" style="--beam-delay:0s;" data-spotlight data-reveal data-cursor-label="Aero">
+            <div class="bento-head">
+              <span class="eyebrow" style="margin-bottom:0.35rem;">01 · RÜZGÂR TÜNELİ</span>
+              <h3>0.19 Cd Aktif Aerodinamik</h3>
+              <p>Hız arttıkça arka difüzör ve spoyler açısı otomatik ayarlanarak yere basma kuvvetini %28 yükseltir.</p>
+            </div>
+            <div class="bento-media" data-curtain style="--curtain-delay:0ms;">
+              <img src="assets/alaz/alaz_aero.webp" width="1344" height="756" loading="lazy" decoding="async" alt="Rüzgâr tünelinde ALAZ GT hava akışı" class="bento-img">
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--beam bento-span-3" style="--reveal-delay:80ms; --beam-delay:-1.3s;" data-spotlight data-reveal data-cursor-label="800V">
+            <div class="bento-head">
+              <span class="eyebrow" style="margin-bottom:0.35rem;">02 · 800V PLATFORM</span>
+              <h3>14 Dakikada %80 Ultra Şarj</h3>
+              <p>Silisyum karbür invertörlü 800V batarya şasisi ve 1.2 milyon piksel adaptif bıçak LED ışık imzası.</p>
+            </div>
+            <div class="bento-media" data-curtain style="--curtain-delay:90ms;">
+              <img src="assets/alaz/alaz_copper.webp" width="1344" height="756" loading="lazy" decoding="async" alt="Volkan Bakır ALAZ GT ön görünümü" class="bento-img">
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--beam bento-span-2" style="--beam-delay:-2.4s;" data-spotlight data-reveal>
+            <div class="bento-head">
+              <span class="mono" style="color:var(--accent-text); font-size:0.76rem;">03 · ARKA DİFÜZÖR</span>
+              <h3>Tam Genişlik Lazer Bar</h3>
+              <p style="font-size:0.88rem;">Aktif karbon arka kanat ve keskin kırmızı ışık çizgisi.</p>
+            </div>
+            <div class="bento-media" data-curtain style="--curtain-delay:40ms;">
+              <img src="assets/alaz/alaz_rear.webp" width="1344" height="756" loading="lazy" decoding="async" alt="ALAZ GT arka üç çeyrek görünüm" class="bento-img bento-img--sm">
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--beam bento-span-2" style="--reveal-delay:60ms; --beam-delay:-3.5s;" data-spotlight data-reveal>
+            <div class="bento-head">
+              <span class="mono" style="color:var(--accent-text); font-size:0.76rem;">04 · KOKPİT</span>
+              <h3>120 Hz Kavisli OLED</h3>
+              <p style="font-size:0.88rem;">Alcantara kabin, titanyum direksiyon ve sıfır gecikmeli telemetri.</p>
+            </div>
+            <div class="bento-media" data-curtain style="--curtain-delay:110ms;">
+              <img src="assets/alaz/alaz_cockpit.webp" width="1344" height="756" loading="lazy" decoding="async" alt="ALAZ GT kokpit ve direksiyon" class="bento-img bento-img--sm">
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--beam bento-span-2" style="--reveal-delay:120ms; --beam-delay:-4.4s;" data-spotlight data-reveal>
+            <div class="bento-head">
+              <span class="mono" style="color:var(--accent-text); font-size:0.76rem;">05 · ÖZEL SERİ</span>
+              <h3>5 Katmanlı Metalik Boya</h3>
+              <p style="font-size:0.88rem;">Derin Safir, Buzul Titanyum, Obsidyen Siyah ve Volkan Bakır.</p>
+            </div>
+            <div class="bento-media" data-curtain style="--curtain-delay:180ms;">
+              <img src="assets/alaz/alaz_sapphire.webp" width="1344" height="756" loading="lazy" decoding="async" alt="Derin Safir metalik ALAZ GT" class="bento-img bento-img--sm">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6B. KAYDIRMALI AERO KARŞILAŞTIRMA & 800V CANLI ŞARJ WIDGET'I -->
+    <section class="section" id="aero-karsilastir" aria-labelledby="compareTitle">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow">Canlı Karşılaştırma &amp; 800V Telemetri</span>
+            <h2 id="compareTitle" style="margin-top:0.75rem;">Rüzgâr Tüneli vs. Gövde &amp; Şarj Zekâsı</h2>
+          </div>
+          <p style="max-width:460px;">Soldaki ayırıcıyı sürükleyerek dış gövde ile rüzgâr tüneli akışını karşılaştır; sağdaki batarya kaydırıcısıyla 800V hızlı şarj rotasını test et.</p>
+        </div>
+
+        <div class="compare-grid">
+          <!-- Sol: Kaydırmalı Öncesi/Sonrası Karşılaştırma (Image Comparison Slider) -->
+          <div class="panel beam-frame" data-reveal style="display:flex; flex-direction:column; gap:0.85rem;">
+            <div class="compare-stage" id="compareStage" tabindex="0" role="slider" aria-label="Gövde ve Rüzgâr Tüneli karşılaştırma kaydırıcısı" aria-valuemin="5" aria-valuemax="95" aria-valuenow="52" data-cursor-label="Kaydır">
+              <img class="compare-img" src="assets/alaz/alaz_aero.webp" width="1344" height="756" loading="lazy" decoding="async" alt="ALAZ GT rüzgâr tüneli aerodinamik hava akışı">
+              <div class="compare-overlay">
+                <img class="compare-img" src="assets/alaz/alaz_rear.webp" width="1344" height="756" loading="lazy" decoding="async" alt="ALAZ GT arka 3/4 aktif karbon kanat gövdesi">
+              </div>
+              <span class="compare-tag compare-tag--left">AKTİF KARBON GÖVDE</span>
+              <span class="compare-tag compare-tag--right">RÜZGÂR TÜNELİ · 0.19 Cd</span>
+              <div class="compare-divider" aria-hidden="true"></div>
+              <div class="compare-handle" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <span class="mono" style="font-size:0.76rem; color:var(--text-muted);">Fareyle sürükle veya klavyeden ← / → ok tuşlarına bas</span>
+              <span class="mono" id="comparePctLabel" style="font-size:0.78rem; color:var(--accent-text); font-weight:600;">%52 / %48</span>
+            </div>
+          </div>
+
+          <!-- Sağ: 800V EV Drive Batarya & Hızlı Şarj Rota Widget'ı -->
+          <div class="panel beam-frame ev-widget" data-reveal style="--reveal-delay:90ms; --beam-delay:-2s;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                <h3>800V Batarya &amp; Rota Zekâsı</h3>
+                <span class="mono" id="evRangeBadge" style="font-size:0.84rem; color:var(--accent-text); font-weight:700;">484 km</span>
+              </div>
+              <p style="font-size:0.85rem; margin-top:0.35rem;">Batarya seviyesini %20 altına düşürdüğünde rota otomatik olarak en yakın 350 kW hızlı şarja yönlenir.</p>
+            </div>
+
+            <div class="ev-route-pickers">
+              <div class="ev-city-field">
+                <label class="ev-city-label" for="routeFromSelect">Bulunduğum İl</label>
+                <select id="routeFromSelect" class="ev-city-select"></select>
+              </div>
+              <button type="button" class="icon-btn ev-swap-btn" id="routeSwapBtn" title="İlleri yer değiştir" aria-label="Bulunduğum il ile gideceğim ili yer değiştir">⇄</button>
+              <div class="ev-city-field">
+                <label class="ev-city-label" for="routeToSelect">Gideceğim İl</label>
+                <select id="routeToSelect" class="ev-city-select"></select>
+              </div>
+            </div>
+
+            <div class="ev-battery-card">
+              <div style="display:flex; justify-content:space-between; align-items:baseline;">
+                <span class="mono" style="font-size:0.75rem; color:var(--text-muted);">BATARYA DOLULUĞU</span>
+                <span class="mono tabular" id="evSocVal" style="font-size:1.35rem; font-weight:700;">%78</span>
+              </div>
+              <div class="ev-bar-track" aria-hidden="true">
+                <div class="ev-bar-fill" id="evBarFill"></div>
+              </div>
+              <label class="sr-only" for="evSocSlider">Batarya yüzdesi</label>
+              <input type="range" id="evSocSlider" min="6" max="100" value="78" style="width:100%; cursor:pointer;">
+            </div>
+
+            <div class="ev-route-box" id="evRouteBox" aria-live="polite">
+              <span class="mono" id="evRouteTag" style="font-size:0.72rem; color:var(--accent-text); font-weight:600;">DİREKT ROTA · İSTANBUL → ELAZIĞ</span>
+              <strong id="evRouteTitle" style="font-size:0.94rem;">Menzil Yeterli — Kesintisiz Grand Tourer Sürüşü</strong>
+              <span id="evRouteSub" style="font-size:0.82rem; color:var(--text-secondary);">Tahmini varışta kalan şarj: %24 · 350 kW hazır istasyon ağı aktif.</span>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+              <button type="button" class="btn btn--primary btn--sm" id="evChargeBtn" style="flex:1 1 auto;">800V Hızlı Şarjı Başlat (→ %80)</button>
+              <button type="button" class="btn btn--outline btn--sm" id="evLowTestBtn">Düşük Şarj Testi (%12)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. KENARLARI ERİYEN MARQUEE -->
+    <section class="section" aria-label="Basın ve sürücü değerlendirmeleri">
+      <div class="container" style="margin-bottom:1.5rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+          <h2>Sürücü &amp; Basın Notları</h2>
+          <span class="mono" style="font-size:0.8rem; color:var(--text-secondary);">★★★★★ 4.9 / 5.0 · 140+ Pist Testi</span>
+        </div>
+      </div>
+      <div class="marquee-wrap">
+        <div class="marquee-track" id="reviewMarquee"></div>
+      </div>
+    </section>
+
+    <!-- 8. DONANIM PAKETLERİ -->
+    <section class="section section--surface" id="paketler" aria-labelledby="pkgTitle">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <span class="eyebrow">Şeffaf Donanım Seçenekleri</span>
+          <h2 id="pkgTitle">Sana Uygun ALAZ GT Paketini Seç</h2>
+          <div class="chip-row" role="group" aria-label="Ödeme planı seçimi">
+            <button type="button" class="chip-btn" data-billing="monthly" aria-pressed="true">Aylık Kiralama (48 Ay)</button>
+            <button type="button" class="chip-btn" data-billing="cash" aria-pressed="false">Anahtar Teslim Peşin</button>
+          </div>
+        </div>
+
+        <div class="pricing-grid" id="pricingGrid" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- 9. SSS & TEST SÜRÜŞÜ RANDEVUSU -->
+    <section class="section" id="randevu" aria-labelledby="driveTitle">
+      <div class="container contact-grid">
+        <div data-reveal>
+          <span class="eyebrow" style="margin-bottom:0.85rem;">Merak Edilenler</span>
+          <h2 id="driveTitle" style="margin-bottom:1.25rem;">Sık Sorulan Sorular</h2>
+          <div id="faqList"></div>
+        </div>
+
+        <div class="panel" data-reveal style="--reveal-delay:100ms;">
+          <h3 style="margin-bottom:0.35rem;">Test Sürüşü Randevusu Al</h3>
+          <p style="font-size:0.88rem; margin-bottom:1.25rem;">ALAZ GT’nin 2.6 saniyelik sessiz ivmelenmesini pistte bizzat deneyimle.</p>
+
+          <form id="driveForm" novalidate>
+            <div class="form-group">
+              <label for="driveName">Ad Soyad</label>
+              <input type="text" id="driveName" class="text-input" placeholder="Örn. Emre Kaya" required>
+            </div>
+            <div class="form-group">
+              <label for="driveEmail">E-posta</label>
+              <input type="email" id="driveEmail" class="text-input" placeholder="emre@ornek.com" required>
+            </div>
+            <div class="form-group">
+              <label for="driveCity">Deneyim Merkezi</label>
+              <select id="driveCity" class="text-input">
+                <option value="İstanbul Park Pisti">İstanbul Park Deneyim Pisti</option>
+                <option value="Elazığ / Fırat Teknokent">Elazığ · Fırat Teknokent</option>
+                <option value="Ankara Söğütözü Stüdyosu">Ankara Söğütözü Stüdyosu</option>
+              </select>
+            </div>
+            <div id="driveError" style="color:var(--color-error); font-size:0.8rem; min-height:1.1em; margin-bottom:0.6rem;" role="alert"></div>
+            <button type="submit" class="btn btn--primary" style="width:100%;">Randevu Talebi Oluştur</button>
+          </form>
+
+          <div id="driveConfirm" hidden aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Horizon Glow Koyu Footer -->
+  <footer class="site-footer">
+    <div class="container" style="position:relative; z-index:2; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1.25rem;">
+      <div>
+        <div style="display:flex; align-items:center; gap:0.65rem;">
+          <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 10L12 49H21.5L32 28.5L42.5 49H52L32 10Z" fill="#FAFAFA"/>
+            <path d="M25.5 41.5L32 36.5L38.5 41.5L32 51L25.5 41.5Z" fill="#E07A42"/>
+          </svg>
+          <strong style="font-family:var(--font-display); font-size:1.25rem; letter-spacing:0.06em;">ALAZ GT</strong>
+        </div>
+        <p style="font-size:0.84rem; color:#C4C4CC; margin-top:0.35rem;">AWS Fırat CTRL + ALT + TASARIM · Saf HTML5 / CSS3 / JS · WCAG AA</p>
+      </div>
+      <a href="#hero" class="btn btn--outline btn--sm" style="background:rgba(255,255,255,0.06); color:#FAFAFA; border-color:rgba(255,255,255,0.22);">Yukarı Çık ↑</a>
+    </div>
+  </footer>
+
+  <!-- 21st.dev Yüzen Cam Magnetic Dock -->
+  <nav class="floating-dock" id="floatingDock" aria-label="Hızlı erişim dock menüsü">
+    <a href="#hero" class="dock-item is-active" data-label="Lansman" aria-label="Sinematik Lansman">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+    </a>
+    <a href="#galeri" class="dock-item" data-label="3D Galeri" aria-label="3D Galeri">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 15l3-4 3 3 2-2 3 3"/></svg>
+    </a>
+    <a href="#konfigurator" class="dock-item" data-label="Konfigüratör" aria-label="Konfigüratör">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </a>
+    <a href="#muhendislik" class="dock-item" data-label="Mühendislik" aria-label="Mühendislik">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+    </a>
+    <a href="#randevu" class="dock-item" data-label="Test Sürüşü" aria-label="Test Sürüşü">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    </a>
+  </nav>
+
+  <!-- Apex Esintili Bağlamsal Özel İmleç (Dokunmatik cihazlarda kapalı) -->
+  <div class="apex-cursor" id="apexCursor" aria-hidden="true">
+    <div class="apex-cursor__ring" id="apexCursorRing">
+      <span class="apex-cursor__label" id="apexCursorLabel"></span>
+    </div>
+    <div class="apex-cursor__dot" id="apexCursorDot"></div>
+  </div>
+
+  <audio id="bgAudio" src="assets/alaz/alaz-ambient.mp3" loop preload="none"></audio>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

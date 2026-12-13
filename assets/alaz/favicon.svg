@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="alazBg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0D12"/>
+      <stop offset="100%" stop-color="#171B24"/>
+    </linearGradient>
+    <linearGradient id="alazMetal" x1="16" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#E07A42"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="15" fill="url(#alazBg)" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+  <!-- ALAZ GT Kaput Arması: Aerodinamik A-kanat + merkezi kor çekirdeği -->
+  <path d="M32 13L15 47H23.5L32 29.5L40.5 47H49L32 13Z" fill="url(#alazMetal)"/>
+  <path d="M24.5 39.5L32 34L39.5 39.5L32 43.5L24.5 39.5Z" fill="#0B0D12"/>
+  <path d="M27.5 40L32 37L36.5 40L32 46.5L27.5 40Z" fill="#E07A42"/>
+</svg>

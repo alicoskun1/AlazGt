@@ -1,0 +1,94 @@
+/* ==========================================================================
+   ALAZ GT — Tasarım Tokenları (HorizonX Galeri Minimalizmi + 21st.dev Obsidyen)
+   ========================================================================== */
+
+:root {
+  /* Varsayılan: Obsidyen Galeri (21st.dev + Otomotiv Stüdyosu) */
+  --bg-canvas: #09090B;
+  --bg-surface: #111114;
+  --bg-elevated: #18181C;
+  --bg-glass: rgba(16, 16, 20, 0.78);
+  --bg-header: rgba(10, 10, 13, 0.82);
+  --bg-header-scrolled: rgba(10, 10, 13, 0.9);
+
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.22);
+
+  --accent: #2563EB;
+  --accent-hover: #3B82F6;
+  --accent-text: #60A5FA;
+  --accent-copper: #E07A42;
+  --accent-soft: rgba(37, 99, 235, 0.16);
+  --accent-glow: rgba(37, 99, 235, 0.34);
+  --on-accent: #FFFFFF;
+  --color-error: #F87171;
+
+  --spotlight-color: rgba(255, 255, 255, 0.095);
+  --spotlight-ring: rgba(59, 130, 246, 0.14);
+
+  --text-primary: #FAFAFA;
+  --text-secondary: #C4C4CC;
+  --text-muted: #9CA3AF;
+
+  --font-display: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --text-hero: clamp(2.15rem, 5.6vw, 4.95rem);
+  --text-h2: clamp(1.85rem, 3.4vw, 3.05rem);
+  --text-h3: clamp(1.15rem, 1.45vw, 1.38rem);
+  --text-body: clamp(0.95rem, 1.04vw, 1.04rem);
+
+  --container-max: 1240px;
+  --gutter: clamp(1rem, 3vw, 2.25rem);
+  --section-py: clamp(4.25rem, 8vw, 7rem);
+  --header-h: 72px;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 20px 50px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 32px 72px rgba(0, 0, 0, 0.72);
+
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 180ms;
+  --dur-med: 360ms;
+  --dur-slow: 680ms;
+}
+
+/* Açık Galeri Modu (HorizonX Tarzı Crisp Daylight) */
+[data-theme="light"] {
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #F4F5F8;
+  --bg-elevated: #FFFFFF;
+  --bg-glass: rgba(255, 255, 255, 0.88);
+  --bg-header: rgba(255, 255, 255, 0.92);
+  --bg-header-scrolled: rgba(255, 255, 255, 0.96);
+
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.2);
+
+  --accent: #0055FF;
+  --accent-hover: #0044CC;
+  --accent-text: #0044CC;
+  --accent-copper: #C85A20;
+  --accent-soft: rgba(0, 85, 255, 0.09);
+  --accent-glow: rgba(0, 85, 255, 0.22);
+  --on-accent: #FFFFFF;
+  --color-error: #B91C1C;
+
+  --spotlight-color: rgba(0, 85, 255, 0.085);
+  --spotlight-ring: rgba(200, 90, 32, 0.07);
+
+  --text-primary: #111113;
+  --text-secondary: #43434C;
+  --text-muted: #5F5F6B;
+
+  --shadow-sm: 0 2px 12px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 16px 38px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 28px 60px rgba(15, 23, 42, 0.15);
+}
