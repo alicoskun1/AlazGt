@@ -198,8 +198,9 @@ window.ALAZ_MOTION = (() => {
     const items = Array.from(dock.querySelectorAll('.dock-item'));
 
     dock.addEventListener('mousemove', (e) => {
-      items.forEach((item) => {
-        const r = item.getBoundingClientRect();
+      const rects = items.map((item) => item.getBoundingClientRect());
+      items.forEach((item, index) => {
+        const r = rects[index];
         const center = r.left + r.width / 2;
         const dx = e.clientX - center;
         const scale = 1 + 0.42 * Math.exp(-(dx * dx) / 2600);

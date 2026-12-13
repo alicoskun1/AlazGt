@@ -1190,7 +1190,11 @@
 
     const source = vid.dataset.src;
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const saveData = navigator.connection && navigator.connection.saveData;
+    const connection = navigator.connection;
+    const saveData = connection && (
+      connection.saveData ||
+      ['slow-2g', '2g', '3g'].includes(connection.effectiveType)
+    );
     let loadRequested = false;
     let autoStarted = false;
     let userPaused = false;

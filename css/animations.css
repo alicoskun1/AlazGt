@@ -16,19 +16,14 @@
 
 .bento-card--beam,
 .beam-frame {
-  animation: beamSpin 5.2s linear infinite;
-  animation-delay: var(--beam-delay, 0s);
+  animation: none;
 }
 
-/* Apex Tarzı Sinematik Hero Perde Açılışı (Clip-Path Shutter Reveal) */
-@keyframes heroShutter {
-  from {
-    clip-path: inset(7% 5% 7% 5% round 24px);
-    transform: scale(1.04);
-  }
-  to {
-    clip-path: inset(0% 0% 0% 0% round 0px);
-    transform: scale(1);
+@media (hover: hover) and (pointer: fine) {
+  .bento-card--beam:hover,
+  .beam-frame:hover {
+    animation: beamSpin 5.2s linear infinite;
+    animation-delay: var(--beam-delay, 0s);
   }
 }
 
@@ -39,11 +34,6 @@
   to {
     transform: scale(1);
   }
-}
-
-.hero-cinema__mask {
-  animation: heroShutter 1.35s var(--ease-expo) 0.12s both;
-  will-change: clip-path, transform;
 }
 
 .hero-cinema__video {
@@ -157,24 +147,6 @@
   }
 }
 
-/* 21st.dev Aurora Background Hareketi (Saf GPU translate3d — 60fps) */
-@keyframes auroraFlow {
-  0% {
-    transform: translate3d(-4%, 0, 0);
-  }
-  50% {
-    transform: translate3d(4%, -2%, 0);
-  }
-  100% {
-    transform: translate3d(-4%, 0, 0);
-  }
-}
-
-.site-aurora-bg::after {
-  will-change: transform;
-  animation: auroraFlow 28s ease-in-out infinite;
-}
-
 .marquee-track {
   animation: marqueeRun 30s linear infinite;
 }
@@ -200,7 +172,6 @@
   [data-reveal],
   [data-curtain],
   [data-curtain] img,
-  .hero-cinema__mask,
   .hero-cinema__video {
     opacity: 1 !important;
     filter: none !important;

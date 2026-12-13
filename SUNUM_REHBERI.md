@@ -11,7 +11,7 @@
 ### 0:00 – 0:40 · Açılış & Sinematik İlk İzlenim *(Sayfanın En Üstü — `#hero`)*
 - **Ne Göster:** Sayfayı en üstten aç, aktif karbon arka kanadı açılan özel ALAZ GT videosu oynarken **Blur-Reveal** başlığı ve alt performans şeridini (`2.6 sn`, `780 HP`, `620 km`, `0.19 Cd`) göster.
 - **Ne Söyle:**
-  > *"Merhaba değerli jüri üyeleri. Bugün sizlere sıfırdan tasarladığım **ALAZ GT — Yeni Nesil Elektrikli Grand Tourer** ön uç deneyimini sunuyorum. Amacımız sıradan bir otomobil tanıtım broşürü yapmak değil; kullanıcının aracı hissedebildiği, dokunabildiği ve kendi yapılandırmasını anında oluşturabildiği gerçek bir dijital showroom kurmaktı. Açılışta önce WebP poster görünür; 2,2 MB'lık `faststart` H.264 videosu ilk içerik çiziminden sonra ve tarayıcı boşta kalınca oynar. Hareket azaltma veya veri tasarrufu tercihlerinde otomatik indirmez; ekrandan çıkınca duraklar."*
+  > *"Merhaba değerli jüri üyeleri. Bugün sizlere sıfırdan tasarladığım **ALAZ GT — Yeni Nesil Elektrikli Grand Tourer** ön uç deneyimini sunuyorum. Amacımız sıradan bir otomobil tanıtım broşürü yapmak değil; kullanıcının aracı hissedebildiği, dokunabildiği ve kendi yapılandırmasını anında oluşturabildiği gerçek bir dijital showroom kurmaktı. Açılışta önce WebP poster görünür; 2,2 MB'lık `faststart` H.264 videosu sayfa yükü tamamlandıktan sonra başlar. Hareket azaltma, veri tasarrufu veya 3G ve daha yavaş bağlantılarda otomatik indirmez; ekrandan çıkınca duraklar."*
 
 ### 0:40 – 1:25 · 4 Modlu 3D Yörünge Galerisi *(Aşağı Kaydır — `#galeri`)*
 - **Ne Göster:** Sağ üstten **`Tilt` → `3D Ring` → `Flat` → `Galeri`** sekmelerine tıkla, sahneyi fareyle sürükle ve sağ alttaki **Kontroller** panelini açıp kart boyutunu/yarıçapını canlı oynat. Özel imlecin **`SÜRÜKLE`** yazdığına dikkat çek.
@@ -47,7 +47,7 @@
 ## 2. Üniversite Profesörlerinin Sorabileceği 10 Soru ve Hazır Cevaplar
 
 1. **Soru: Neden React/Next.js yerine saf HTML5, CSS3 ve Vanilla JavaScript tercih ettiniz?**
-   - **Cevap:** Yarışma tamamen ön uç odaklı olduğu için gereksiz paket yükü ve derleme (build) adımlarından kaçındık. Saf HTML/CSS/JS ile 5 katmanlı CSS mimarisi ve 4 modüler JS dosyası kurduk. Yerel, kısıtlanmamış tarayıcı ölçümünde DOMContentLoaded 211 ms ve `load` 331 ms görüldü; bunlar gerçek kullanıcı ağı veya donanımını temsil etmez.
+   - **Cevap:** Yarışma tamamen ön uç odaklı olduğu için gereksiz paket yükü ve derleme (build) adımlarından kaçındık. Saf HTML/CSS/JS ile 5 katmanlı CSS mimarisi ve 4 modüler JS dosyası kurduk. Ölçüm tarayıcısı 3G bağlantı bildirdiğinde hero videosunu indirmedik; yerel önizlemede DOMContentLoaded 434 ms ve `load` 543 ms ölçüldü. Bu değerler gerçek kullanıcı ağı veya donanımını temsil etmez.
 
 2. **Soru: Animasyonlarınızın 'amaçlı' olduğunu nasıl savunursunuz?**
    - **Cevap:** Hiçbir animasyonu sırf süs olsun diye eklemedik. 3D tünel aracı farklı açılardan incelemeyi sağlıyor, konfigüratördeki sürüş modu nabzı hangi verinin değiştiğini gözle takip ettiriyor, `+` mühendislik noktaları teknik bilgiyi doğrudan parça üzerinde açıyor. Ayrıca hareket hassasiyeti olan kullanıcılar için `prefers-reduced-motion` kuralıyla tüm hareketler otomatik sakinleşiyor.
@@ -68,7 +68,7 @@
    - **Cevap:** Anlamsal HTML5 etiketleri (`header`, `nav`, `main`, `section`, `footer`), klavye kullanıcıları için "Ana içeriğe atla" bağlantısı, net `:focus-visible` odak halkaları, ekran okuyucular için `aria-live` ve `aria-pressed` durumları ekledik. Ayrıca açık ve koyu temada tüm metin ve hata renklerini WCAG AA 4.5:1 kontrastının üstüne çıkardık.
 
 8. **Soru: Görsel ve video performansı nasıl optimize ettiniz?**
-   - **Cevap:** `faststart` H.264 hero videosu 2,216,971 bayt; ilk karesi WebP poster olarak bağlı. Video, ilk içerik çiziminden sonra ve sayfa yükünden en az 500 ms sonra başlar; hareket azaltma/veri tasarrufu tercihlerinde otomatik indirmez ve hero görünür olmadığında duraklar. Yerel tarayıcıda video isteği `load` olayından 524 ms sonra başladı; gerçek kullanıcı LCP/INP/CLS verisi mevcut değil.
+   - **Cevap:** `faststart` H.264 hero videosu 2,216,971 bayt; ilk karesi WebP poster olarak bağlı. Video, sayfa yükünden en az 500 ms sonra başlar; hareket azaltma, veri tasarrufu veya 3G ve daha yavaş bağlantı tahmininde otomatik indirmez. Hero görünür olmadığında duraklar; kullanıcı oynatma düğmesiyle başlatabilir.
 
 9. **Soru: Güvenlik açısından ön uçta dikkat ettiğiniz bir nokta oldu mu?**
    - **Cevap:** Evet, test sürüşü formu ve garaj kayıtlarında ekrana dinamik basılan tüm metinleri kendi yazdığımız `escapeHTML` fonksiyonundan geçirerek XSS (zararlı kod enjeksiyonu) riskini önledik.

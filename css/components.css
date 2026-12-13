@@ -738,7 +738,8 @@
   inset: -6px;
   border-radius: 50%;
   border: 1.5px solid rgba(250, 250, 250, 0.5);
-  animation: hotspotPulse 2.4s ease-out infinite;
+  transform: scale(1.2);
+  opacity: 0.55;
   pointer-events: none;
 }
 
@@ -753,11 +754,6 @@
   border-color: #FFFFFF;
   box-shadow: 0 0 0 4px var(--accent-glow), 0 6px 20px rgba(0, 0, 0, 0.55);
   transform: translate(-50%, -50%) scale(1.14) rotate(45deg);
-}
-
-@keyframes hotspotPulse {
-  0% { transform: scale(0.85); opacity: 0.9; }
-  100% { transform: scale(1.6); opacity: 0; }
 }
 
 /* Kapı Pini & 3D Kapı Açılma -> Kokpit Geçiş Portalı */
