@@ -1,4 +1,4 @@
-alazgt-main.amplify.app
+https://alazgt-main.amplify.app
 
 
 # ALAZ GT — Yeni Nesil Elektrikli Grand Tourer Mühendislik Vitrini
