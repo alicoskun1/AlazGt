@@ -13,10 +13,10 @@
 - **Ne Söyle:**
   > *"Merhaba değerli jüri üyeleri. Bugün sizlere sıfırdan tasarladığım **ALAZ GT — Yeni Nesil Elektrikli Grand Tourer** ön uç deneyimini sunuyorum. Amacımız sıradan bir otomobil tanıtım broşürü yapmak değil; kullanıcının aracı hissedebildiği, dokunabildiği ve kendi yapılandırmasını anında oluşturabildiği gerçek bir dijital showroom kurmaktı. Açılışta önce WebP poster görünür; 2,2 MB'lık `faststart` H.264 videosu sayfa yükü tamamlandıktan sonra başlar. Hareket azaltma, veri tasarrufu veya 3G ve daha yavaş bağlantılarda otomatik indirmez; ekrandan çıkınca duraklar."*
 
-### 0:40 – 1:25 · 4 Modlu 3D Yörünge Galerisi *(Aşağı Kaydır — `#galeri`)*
-- **Ne Göster:** Sağ üstten **`Tilt` → `3D Ring` → `Flat` → `Galeri`** sekmelerine tıkla, sahneyi fareyle sürükle ve sağ alttaki **Kontroller** panelini açıp kart boyutunu/yarıçapını canlı oynat. Özel imlecin **`SÜRÜKLE`** yazdığına dikkat çek.
+### 0:40 – 1:25 · 3D Galeri ve 360° Araç Görünümü *(Aşağı Kaydır — `#galeri`)*
+- **Ne Göster:** Sağ üstten **`Tilt` → `3D Ring` → `Flat` → `Galeri`** sekmelerini dene; ardından **`360°`** sekmesini seçip aracı fareyle sürükle veya ok tuşlarıyla çevir. İstersen sağ alttaki **Kontroller** panelinde kart boyutu/yarıçapı da ayarla.
 - **Ne Söyle:**
-  > *"Şartnamedeki **'amaçlı animasyon'** kriterini merkeze aldık. Burada gördüğünüz 4 modlu (`Flat`, `Tilt`, `3D Ring`, `Galeri`) etkileşimli yörünge galerisi için Three.js veya Svelte gibi ağır bir bağımlılık kullanmadık; HTML elemanları, CSS 3D dönüşümleri ve JavaScript yörünge matematiğiyle kurduk. Galeri görünürken fare, dokunmatik ekran ve Kontroller paneliyle kullanılabiliyor; ekran dışındayken gereksiz animasyon döngüsü duruyor."*
+  > *"Şartnamedeki **'amaçlı animasyon'** kriterini merkeze aldık. Dört düzenli yörünge galerisine ek olarak 360° görünümde aracı fareyle sürükleyerek, dokunmatik ekranda kaydırarak veya ok tuşlarıyla çevirebiliyoruz. Bu deneyim için ağır bir 3D kütüphanesi yerine, iki Flow klibini birleştirdiğimiz yaklaşık 1 MB'lık H.264 turu kullanıyor; video sadece bu mod açıldığında yükleniyor ve kendi kendine oynatılmıyor."*
 
 ### 1:25 – 2:35 · İmza Modül: Fotogerçekçi Canlı Konfigüratör & Garaj *(Aşağı Kaydır — `#konfigurator`)*
 - **Ne Göster (Jüriyi Kazanacağın An!):**
@@ -83,7 +83,7 @@
 - **`css/tokens.css`** → Açık ve koyu temanın tüm renk, kontrast (`--accent-text`, `--color-error`) ve akıcı yazı ölçeği değişkenleri.
 - **`css/animations.css`** → GPU dostu (`transform`, `opacity`, `clip-path`) perde açılışları, Blur-Reveal, Border-Beam ve `prefers-reduced-motion`.
 - **`js/data.js`** → 7 stüdyo açısı, 4 metalik boya, sürüş modları, 3 hotspot teknik verisi, paketler ve SSS verileri.
-- **`js/tunnel.js`** → Sıfır bağımlılıklı HTML kartları ve CSS 3D dönüşümleriyle kurulan, yalnızca görünürken otomatik dönen galeri.
+- **`js/tunnel.js`** → Sıfır bağımlılıklı CSS 3D galeri ve yalnızca seçildiğinde yüklenen, sürüklemeyle kare taranan 360° araç görünümü.
 - **`js/motion.js`** → Blur-Reveal, paralaks manifesto, özel bağlamsal imleç, spotlight kartlar, yüzen cam dock ve aktif bölüm takibi.
 - **`js/app.js`** → Fotogerçekçi konfigüratör, sürüş modu telemetrisi, `localStorage` garaj, `⌘K` süreç sahnesi, fiyat geçişi ve randevu formu.
 

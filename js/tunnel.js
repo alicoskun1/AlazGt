@@ -1,6 +1,6 @@
 /* ==========================================================================
    ALAZ GT — HorizonX GalleryRing 3D Yörünge Vitrini (Saf Vanilla JS + CSS 3D)
-   4 Mod: Flat (Elips) · Tilt (Derin Disk) · Ring (3D Silindir) · Galeri
+   4 Düzen + 360°: Flat · Tilt · Ring · Galeri · Video kare tarama
    ========================================================================== */
 
 window.ALAZ_TUNNEL = (() => {
@@ -8,6 +8,11 @@ window.ALAZ_TUNNEL = (() => {
     const stageEl = document.getElementById('ringStage');
     const wrapEl = document.getElementById('ringWrap');
     const galleryEl = document.getElementById('ringGalleryGrid');
+    const spinViewer = document.getElementById('ringSpinViewer');
+    const spinVideo = document.getElementById('ringSpinVideo');
+    const spinStatus = document.getElementById('ringSpinStatus');
+    const spinStatusText = document.getElementById('ringSpinStatusText');
+    const spinRetry = document.getElementById('ringSpinRetry');
     const hintEl = document.getElementById('ringHint');
     const controlsEl = document.getElementById('ringControls');
     const controlsToggle = document.getElementById('ringControlsToggle');
@@ -26,7 +31,7 @@ window.ALAZ_TUNNEL = (() => {
     const n = slides.length;
     const step = n ? 360 / n : 0;
 
-    let layout = 'tilt'; // flat | tilt | ring | gallery
+    let layout = 'tilt'; // flat | tilt | ring | gallery | spin360
     let cardSize = 1;
     let radiusScale = 1;
     let rotation = 0;
@@ -37,12 +42,117 @@ window.ALAZ_TUNNEL = (() => {
     let inViewport = !('IntersectionObserver' in window);
     let dragStartX = 0;
     let dragStartRot = 0;
+    let spinAngle = 0;
+    let dragStartSpinAngle = 0;
+    let spinReady = false;
+    let spinLoaded = false;
+    let spinSeekFrame = null;
+    let lastSpinProgress = -10;
     let animationFrame = null;
     let last = 0;
 
     const reduced =
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const normalizeAngle = (angle) => ((angle % 360) + 360) % 360;
+
+    function setSpinStatus(message, failed = false) {
+      if (!spinStatus || !spinStatusText) return;
+      spinStatus.hidden = !message;
+      spinStatusText.textContent = message;
+      if (spinRetry) spinRetry.hidden = !failed;
+    }
+
+    function queueSpinSeek() {
+      if (
+        !spinVideo ||
+        !spinReady ||
+        !Number.isFinite(spinVideo.duration) ||
+        spinVideo.duration <= 0 ||
+        spinSeekFrame !== null
+      ) {
+        return;
+      }
+
+      spinSeekFrame = requestAnimationFrame(() => {
+        spinSeekFrame = null;
+        const time = (spinAngle / 360) * spinVideo.duration;
+        if (Math.abs(spinVideo.currentTime - time) > 0.02) spinVideo.currentTime = time;
+      });
+    }
+
+    function loadSpinVideo() {
+      if (!spinVideo || spinLoaded) return;
+      const source = spinVideo.dataset.src;
+      if (!source) {
+        setSpinStatus('360° video kaynağı bulunamadı.', true);
+        return;
+      }
+
+      if (spinVideo.dataset.poster) spinVideo.poster = spinVideo.dataset.poster;
+      spinVideo.preload = 'auto';
+      spinReady = false;
+      lastSpinProgress = -10;
+      setSpinStatus('360° görünüm hazırlanıyor…');
+      spinLoaded = true;
+      spinVideo.src = source;
+    }
+
+    function markSpinReady() {
+      if (!spinVideo || spinReady) return;
+      spinReady = true;
+      setSpinStatus('');
+      queueSpinSeek();
+    }
+
+    function updateSpinProgress() {
+      if (
+        !spinVideo ||
+        !spinLoaded ||
+        spinReady ||
+        !Number.isFinite(spinVideo.duration) ||
+        spinVideo.duration <= 0 ||
+        !spinVideo.buffered.length
+      ) {
+        return;
+      }
+
+      let bufferedEnd = 0;
+      for (let i = 0; i < spinVideo.buffered.length; i += 1) {
+        bufferedEnd = Math.max(bufferedEnd, spinVideo.buffered.end(i));
+      }
+      const percent = Math.floor(
+        (Math.min(bufferedEnd, spinVideo.duration) / spinVideo.duration) * 100
+      );
+      if (percent >= 99) {
+        markSpinReady();
+        return;
+      }
+
+      const progressBand = Math.floor(percent / 10) * 10;
+      if (progressBand > lastSpinProgress) {
+        lastSpinProgress = progressBand;
+        setSpinStatus(`360° görünüm yükleniyor · ${progressBand}%`);
+      }
+    }
+
+    if (spinVideo) {
+      spinVideo.addEventListener('progress', updateSpinProgress);
+      spinVideo.addEventListener('canplaythrough', markSpinReady);
+      spinVideo.addEventListener('error', () => {
+        spinReady = false;
+        setSpinStatus('360° görünüm yüklenemedi. Bağlantını kontrol edip yeniden dene.', true);
+      });
+    }
+    if (spinRetry && spinVideo) {
+      spinRetry.addEventListener('click', () => {
+        spinVideo.pause();
+        spinVideo.removeAttribute('src');
+        spinLoaded = false;
+        spinReady = false;
+        loadSpinVideo();
+      });
+    }
 
     // Kart DOM elemanlarını oluştur
     wrapEl.innerHTML = slides
@@ -76,17 +186,26 @@ window.ALAZ_TUNNEL = (() => {
       const cylR = Math.round(
         Math.max(cardW * 1.25, ((cardW * n) / (2 * Math.PI)) * 1.08) * radiusScale
       );
+      const isGallery = layout === 'gallery';
+      const isSpin = layout === 'spin360';
 
-      stageEl.classList.toggle('is-grab', layout !== 'gallery');
+      stageEl.classList.toggle('is-grab', !isGallery);
       stageEl.classList.toggle('is-perspective', layout === 'ring');
+      stageEl.classList.toggle('is-spin360', isSpin);
+      stageEl.setAttribute(
+        'aria-label',
+        isSpin ? 'ALAZ GT 360 derece araç görünümü' : 'ALAZ GT etkileşimli 3D yörünge galerisi'
+      );
 
-      wrapEl.hidden = layout === 'gallery';
-      galleryEl.hidden = layout !== 'gallery';
+      wrapEl.hidden = isGallery || isSpin;
+      galleryEl.hidden = !isGallery;
+      if (spinViewer) spinViewer.hidden = !isSpin;
+      if (controlsEl) controlsEl.hidden = isSpin;
 
-      if (layout === 'gallery') {
+      if (isGallery) {
         galleryEl.style.setProperty('--cw', `${cardW}px`);
         galleryEl.style.setProperty('--ch', `${cardH}px`);
-      } else {
+      } else if (!isSpin) {
         wrapEl.style.transform = layout === 'ring' ? `rotateY(${rotation.toFixed(2)}deg)` : 'none';
 
         cards.forEach((card, i) => {
@@ -131,20 +250,25 @@ window.ALAZ_TUNNEL = (() => {
       if (rotVal) rotVal.textContent = `${rotDeg}°`;
       if (rotSlider) {
         rotSlider.value = String(rotDeg);
-        rotSlider.disabled = layout === 'gallery';
+        rotSlider.disabled = isGallery || isSpin;
       }
       if (sizeVal) sizeVal.textContent = `${cardSize.toFixed(2)}×`;
       if (radiusVal) radiusVal.textContent = `${radiusScale.toFixed(2)}×`;
       if (hintEl) {
         hintEl.textContent =
-          layout === 'gallery' ? 'Seçili Stüdyo Açıları' : 'Sürükle, Kaydır veya Yön Tuşlarıyla Döndür';
+          isGallery
+            ? 'Seçili Stüdyo Açıları'
+            : isSpin
+              ? 'Sürükle · Kaydır · ← → ile 360° döndür'
+              : 'Sürükle, Kaydır veya Yön Tuşlarıyla Döndür';
       }
     }
 
-    // Düzen Sekmeleri (Flat / Tilt / Ring / Galeri)
+    // Düzen Sekmeleri ve isteğe bağlı 360° araç görünümü
     document.querySelectorAll('[data-ring-layout]').forEach((btn) => {
       btn.addEventListener('click', () => {
         layout = btn.dataset.ringLayout;
+        if (layout === 'spin360') loadSpinVideo();
         document.querySelectorAll('[data-ring-layout]').forEach((b) => {
           const active = b === btn;
           b.classList.toggle('is-active', active);
@@ -194,20 +318,33 @@ window.ALAZ_TUNNEL = (() => {
 
     // Sürükleme, Pasif Scroll ve Klavye Ok Tuşları
     stageEl.addEventListener('pointerdown', (e) => {
-      if (layout === 'gallery') return;
-      if (e.target && e.target.closest && e.target.closest('.ring-layout-switch, .ring-controls')) return;
+      if (layout === 'gallery' || (layout === 'spin360' && !spinReady)) return;
+      if (
+        e.target &&
+        e.target.closest &&
+        e.target.closest('.ring-layout-switch, .ring-controls, .ring-spin360__status')
+      ) {
+        return;
+      }
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       dragging = true;
       stageEl.classList.add('is-dragging');
       dragStartX = e.clientX;
-      dragStartRot = rotation;
+      if (layout === 'spin360') dragStartSpinAngle = spinAngle;
+      else dragStartRot = rotation;
       stageEl.setPointerCapture && stageEl.setPointerCapture(e.pointerId);
       updateAnimation();
     });
 
     stageEl.addEventListener('pointermove', (e) => {
       if (!dragging) return;
-      rotation = dragStartRot + (e.clientX - dragStartX) * 0.35;
+      if (layout === 'spin360') {
+        const width = Math.max(stageW, 1);
+        spinAngle = normalizeAngle(dragStartSpinAngle + ((e.clientX - dragStartX) / width) * 360);
+        queueSpinSeek();
+      } else {
+        rotation = dragStartRot + (e.clientX - dragStartX) * 0.35;
+      }
       render();
     });
 
@@ -225,8 +362,20 @@ window.ALAZ_TUNNEL = (() => {
       'wheel',
       (e) => {
         if (layout === 'gallery') return;
-        if (e.target && e.target.closest && e.target.closest('.ring-controls')) return;
-        rotation += e.deltaY * 0.12;
+        if (
+          e.target &&
+          e.target.closest &&
+          e.target.closest('.ring-controls, .ring-spin360__status')
+        ) {
+          return;
+        }
+        if (layout === 'spin360') {
+          if (!spinReady) return;
+          spinAngle = normalizeAngle(spinAngle + e.deltaY * 0.12);
+          queueSpinSeek();
+        } else {
+          rotation += e.deltaY * 0.12;
+        }
         render();
       },
       { passive: true }
@@ -234,6 +383,16 @@ window.ALAZ_TUNNEL = (() => {
 
     stageEl.addEventListener('keydown', (e) => {
       if (layout === 'gallery') return;
+      if (layout === 'spin360') {
+        if (!spinReady) return;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          spinAngle = normalizeAngle(spinAngle + (e.key === 'ArrowRight' ? 10 : -10));
+          queueSpinSeek();
+          render();
+        }
+        return;
+      }
       if (e.key === 'ArrowRight') {
         e.preventDefault();
         rotation += 22;
@@ -267,7 +426,13 @@ window.ALAZ_TUNNEL = (() => {
     }
 
     const canAnimate = () =>
-      inViewport && !document.hidden && !reduced && !hovering && !dragging && layout !== 'gallery';
+      inViewport &&
+      !document.hidden &&
+      !reduced &&
+      !hovering &&
+      !dragging &&
+      layout !== 'gallery' &&
+      layout !== 'spin360';
 
     function tick(t) {
       animationFrame = null;

@@ -1337,8 +1337,8 @@
 }
 
 /* ==========================================================================
-   HorizonX GalleryRing — 4 Modlu İnteraktif 3D Yörünge Vitrini
-   (Flat · Tilt · Ring · Galeri)
+   HorizonX GalleryRing — 4 Düzenli 3D Yörünge + 360° Araç Görünümü
+   (Flat · Tilt · Ring · Galeri · 360°)
    ========================================================================== */
 .ring-shell {
   margin-top: 1.5rem;
@@ -1374,6 +1374,57 @@
   height: 0;
   transform-style: preserve-3d;
   will-change: transform;
+}
+
+.ring-spin360 {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #07080B;
+}
+
+.ring-spin360[hidden],
+.ring-spin360__status[hidden],
+.ring-spin360__retry[hidden] {
+  display: none;
+}
+
+.ring-spin360__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.ring-spin360__status {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: calc(100% - 32px);
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(224, 122, 66, 0.42);
+  border-radius: 12px;
+  background: rgba(7, 8, 11, 0.94);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  color: #FAFAFA;
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+.ring-spin360__retry {
+  margin: 0.45rem auto 0;
+  color: #F1A16F;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ring-spin360__retry:focus-visible {
+  outline: 2px solid #F1A16F;
+  outline-offset: 3px;
 }
 
 .r-card {
@@ -1564,6 +1615,11 @@
     min-height: 380px;
   }
 
+  .ring-stage.is-spin360 {
+    aspect-ratio: 16 / 9;
+    min-height: 240px;
+  }
+
   .ring-controls {
     width: 196px;
   }
@@ -1580,6 +1636,14 @@
 
   .ring-scroll-hint {
     display: none;
+  }
+
+  .ring-stage.is-spin360 .ring-scroll-hint {
+    display: block;
+    left: 12px;
+    bottom: 12px;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
   }
 }
 

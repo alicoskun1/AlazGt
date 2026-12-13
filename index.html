@@ -158,28 +158,45 @@
       </div>
     </section>
 
-    <!-- 2. HORIZONX GALLERY-RING 4 MODLU 3D YÖRÜNGE GALERİSİ (Flat · Tilt · Ring · Galeri) -->
+    <!-- 2. HORIZONX 4 DÜZENLİ 3D YÖRÜNGE GALERİSİ + 360° ARAÇ GÖRÜNÜMÜ -->
     <section class="section" id="galeri" aria-labelledby="galleryTitle">
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
-            <span class="eyebrow">7 Stüdyo Açısı · 4 Modlu 3D Yörünge</span>
+            <span class="eyebrow">7 Stüdyo Açısı · 360° Araç Görünümü</span>
             <h2 id="galleryTitle" style="margin-top:0.75rem;">Her Açıdan ALAZ GT</h2>
           </div>
-          <p style="max-width:460px;">Sağ üstten <strong>Flat, Tilt, Ring</strong> veya <strong>Galeri</strong> düzenini seç; sahneyi sürükle veya sağ alttaki Kontrollerden kart boyutunu ve yörüngeyi canlı ayarla.</p>
+          <p style="max-width:460px;">Sağ üstten <strong>Flat, Tilt, 3D Ring</strong> veya <strong>Galeri</strong> düzenini seç. <strong>360°</strong> görünümünde aracı sürükleyerek, kaydırarak ya da yön tuşlarıyla incele.</p>
         </div>
 
         <div class="ring-shell beam-frame" data-reveal data-cursor-label="Sürükle">
-          <div class="ring-stage is-grab" id="ringStage" tabindex="0" role="group" aria-label="ALAZ GT etkileşimli 3D yörünge galerisi">
+          <div class="ring-stage is-grab" id="ringStage" tabindex="0" role="group" aria-label="ALAZ GT etkileşimli 3D yörünge galerisi" aria-describedby="ringHint">
             <div class="ring-layout-switch" role="tablist" aria-label="Galeri düzeni">
               <button type="button" role="tab" data-ring-layout="flat" aria-selected="false">Flat</button>
               <button type="button" role="tab" data-ring-layout="tilt" aria-selected="true" class="is-active">Tilt</button>
               <button type="button" role="tab" data-ring-layout="ring" aria-selected="false">3D Ring</button>
               <button type="button" role="tab" data-ring-layout="gallery" aria-selected="false">Galeri</button>
+              <button type="button" role="tab" data-ring-layout="spin360" aria-selected="false" aria-controls="ringSpinViewer" aria-label="360 derece araç görünümü">360°</button>
             </div>
 
             <div class="ring-wrap" id="ringWrap"></div>
             <div class="ring-gallery-grid" id="ringGalleryGrid" hidden></div>
+            <div class="ring-spin360" id="ringSpinViewer" hidden>
+              <video
+                class="ring-spin360__video"
+                id="ringSpinVideo"
+                muted
+                playsinline
+                preload="none"
+                aria-hidden="true"
+                data-src="assets/alaz/alaz-360.mp4"
+                data-poster="assets/alaz/alaz-360-poster.webp"
+              ></video>
+              <div class="ring-spin360__status" id="ringSpinStatus" role="status" aria-live="polite" hidden>
+                <span id="ringSpinStatusText">360° görünüm hazırlanıyor…</span>
+                <button type="button" class="ring-spin360__retry" id="ringSpinRetry" hidden>Yeniden dene</button>
+              </div>
+            </div>
 
             <span class="ring-scroll-hint" id="ringHint">Sürükle, Kaydır veya Yön Tuşlarıyla Döndür</span>
 
