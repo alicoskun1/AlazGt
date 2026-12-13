@@ -10,7 +10,7 @@
 - **Sinematik Video Hero:** `faststart` H.264 video ve WebP poster. Video ilk sayfa yükü tamamlandıktan sonra başlar; hareket azaltma, veri tasarrufu veya 3G ve daha yavaş bağlantılarda otomatik indirilmez, ekrandan çıkınca duraklar.
 - **3D Kavisli Perspektif Galerisi (`js/tunnel.js`):** Harici kütüphanesiz DOM ve CSS 3D dönüşümleri; yedi stüdyo açısı fare sürüklemesi ve ok tuşlarıyla gezilebilir. Otomatik dönüş yalnızca galeri görünür ve etkin olduğunda çalışır.
 - **Fotogerçekçi Canlı Stüdyo Konfigüratörü & Garaj (`js/app.js`):** 4 gerçek metalik gövde boyası (*Volkan Bakır, Obsidyen Siyah, Buzul Titanyum, Derin Safir*), 4 kamera açısı, 3 sürüş modu (*Konfor / Spor / Pist*), Gece Stüdyosu ışığı, 3 tıklanabilir mühendislik noktası (hotspot), akıcı `tabular-nums` telemetri ve `localStorage` kalıcı garaj.
-- **Katmanlı Paralaks Manifesto & Perde Açılışlı Mühendislik Bento (`js/motion.js`):** Farklı hızlarda süzülen stüdyo görselleri, fare takipli ışık efektli bento kartları, `⌘K` komut paleti, yüzen cam hızlı erişim dock menüsü ve dokunmatik cihazlarda/hareket azaltma tercihinde devre dışı kalan bakır ışık izli masaüstü imleci.
+- **Katmanlı Paralaks Manifesto & Perde Açılışlı Mühendislik Bento (`js/motion.js`):** Farklı hızlarda süzülen stüdyo görselleri, fare takipli ışık efektli bento kartları, `⌘K` komut paleti, yüzen cam hızlı erişim dock menüsü ve bağlamsal özel imleç.
 - **Erişilebilirlik & Çoklu Ekran:** Çift tema (Obsidyen Stüdyo ↔ Açık Galeri), WCAG AA kontrast uyumu, tam klavye erişimi ve `375px`–`1440px` sıfır taşmalı responsive tasarım.
 
 ## Performans Ölçümü

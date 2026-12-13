@@ -117,17 +117,12 @@ window.ALAZ_MOTION = (() => {
     const ring = document.getElementById('apexCursorRing');
     const dot = document.getElementById('apexCursorDot');
     const label = document.getElementById('apexCursorLabel');
-    const trailRoot = document.getElementById('apexCursorTrail');
-    const trails = trailRoot ? Array.from(trailRoot.children) : [];
     if (!root || !ring || !dot || !label) return;
 
     let x = window.innerWidth / 2;
     let y = window.innerHeight / 2;
     let rx = x;
     let ry = y;
-    const trailX = trails.map(() => x);
-    const trailY = trails.map(() => y);
-    const trailFollow = [0.55, 0.38, 0.25];
     let visible = false;
     let cursorRaf = null;
 
@@ -139,17 +134,7 @@ window.ALAZ_MOTION = (() => {
       ry += dy * 0.18;
       ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) translate(-50%, -50%)`;
       dot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`;
-      let unsettled = Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25;
-      trails.forEach((trail, index) => {
-        trailX[index] += (x - trailX[index]) * trailFollow[index];
-        trailY[index] += (y - trailY[index]) * trailFollow[index];
-        const trailDx = x - trailX[index];
-        const trailDy = y - trailY[index];
-        const angle = Math.atan2(trailDy, trailDx) * (180 / Math.PI);
-        trail.style.transform = `translate3d(${trailX[index].toFixed(1)}px, ${trailY[index].toFixed(1)}px, 0) translate(-50%, -50%) rotate(${angle.toFixed(1)}deg)`;
-        if (Math.abs(trailDx) > 0.35 || Math.abs(trailDy) > 0.35) unsettled = true;
-      });
-      if (unsettled) {
+      if (Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25) {
         cursorRaf = requestAnimationFrame(tickCursor);
       }
     };
@@ -168,11 +153,6 @@ window.ALAZ_MOTION = (() => {
           rx = x;
           ry = y;
           root.style.opacity = '1';
-          if (trailRoot) trailRoot.style.opacity = '1';
-          trails.forEach((trail, index) => {
-            trailX[index] = x;
-            trailY[index] = y;
-          });
         }
         const t = e.target;
         const labelEl = t && t.closest ? t.closest('[data-cursor-label]') : null;
@@ -196,11 +176,6 @@ window.ALAZ_MOTION = (() => {
     document.addEventListener('mouseleave', () => {
       visible = false;
       root.style.opacity = '0';
-      if (trailRoot) trailRoot.style.opacity = '0';
-      if (cursorRaf !== null) {
-        cancelAnimationFrame(cursorRaf);
-        cursorRaf = null;
-      }
     });
   }
 
